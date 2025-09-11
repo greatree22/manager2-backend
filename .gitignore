@@ -1,0 +1,16 @@
+# 의존성 폴더
+/node_modules
+# dist 폴더 내 특정 파일만 무시
+/dist/**/*.js.map
+
+# 로그
+logs
+*.log
+npm-debug.log*
+# 환경 설정 파일
+.env
+.env.local
+# 시스템 파일
+.DS_Store
+Thumbs.db
+resolvers.js

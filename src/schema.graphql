@@ -1,0 +1,78 @@
+type MyMenu {
+    MEM_ID: Int!
+    task_id: Int!
+    menu_no: Int!
+    menu_name: String!
+    up_menu_no: Int!
+    view_path: String!
+    step_no: Int!
+    display_order: Int
+    isfolder: Boolean!
+}
+
+type VolApply {
+    mem_id: Int!
+    assign_id: Int!
+    country: String
+    city: String
+    nation_code: String
+    enc_phone: String
+    skill_indi: String
+}
+
+type VolStudy {
+    mem_id: Int!
+    matl_id: Int!
+    matl_name: String
+    study_dt: String!
+}
+
+type VolStudyItem {
+    mem_id: Int
+    type_name: String
+    matl_id: Int
+    matl_name: String
+    url: String
+    study_yn: String
+    study_dt: String
+}
+
+type HomeDisplayVolTotItem {
+    matl_id: Int
+    matl_name: String
+    url: String
+    home_display: String
+}
+
+type ActiveVolAssignment {
+    assign_id: Int
+    dept: String
+    assign_status: String
+    duty_detail: String
+    skill_name: String
+    skill_etc_name: String
+    assign_status_name: String
+    apply_status: String
+}
+
+type Query {
+    getUserInfoByEmail(email: String!): [MyMenu]
+    getVolStudyList(memId: Int!): [VolStudyItem]
+    getHomeDisplayVolTotByMemId(memId: Int!): [HomeDisplayVolTotItem]
+    getVolvoiceVolTotByMemId(memId: Int!): [HomeDisplayVolTotItem]
+    getActiveVolAssignments: [ActiveVolAssignment]
+}
+
+type Mutation {
+    insertVolApply(
+        mem_id: Int!
+        assign_id: Int!
+        country: String
+        city: String
+        nation_code: String
+        enc_phone: String
+        skill_indi: String
+    ): VolApply
+
+    insertVolStudy(memId: Int!, matlId: Int!): VolStudy
+}

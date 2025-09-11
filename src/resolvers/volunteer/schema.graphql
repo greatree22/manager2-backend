@@ -1,0 +1,201 @@
+type UserMenu {
+  menu_no: Int!
+  menu_name: String!
+  up_menu_no: Int!
+  auth_type: String!
+  view_path: String!
+  img_path: String!
+  step_no: Int!
+  display_order: Int
+}
+
+type VolApplyStatus {
+  assign_id: Int!
+  apply_status_name: String
+  apply_date: String
+  duty_detail: String
+}
+
+type VolStudy {
+  mem_id: Int
+  duty_detail: String
+  type_name: String
+  matl_id: Int
+  matl_name: String
+  url: String
+  study_yn: String
+  study_dt: String
+}
+
+type Department {
+  matl_id: Int
+  matl_name: String
+  url: String
+  study_status: String
+}
+
+type VolVoice {
+  matl_id: Int
+  matl_name: String
+  url: String
+  study_status: String
+}
+
+type ActiveVolAssignment {
+  assign_id: Int
+  dept: String
+  assign_status: String
+  duty_detail: String
+  skill_name: String
+  skill_etc_name: String
+  assign_status_name: String
+  apply_status: String
+}
+
+type ActiveVolAssignment2 { 
+  inv_id: Int
+  title: String
+  place_id: String 
+  inv_dt: String
+  end_dt: String
+  organization: String
+  dept_cd: String
+  callback: String
+  note: String 
+  guest_total:Int
+}
+
+type Faq {
+  faq_id: Int
+  kind_name: String
+  faq_title: String
+  faq_content: String
+  ins_dt: String
+  upd_dt: String
+}
+
+type BoardReply {
+  board_id: Int
+  inquirer_id: Int
+  status: String
+  major_cat: String
+  sub_cat: String
+  inquiry_content: String
+  inquiry_date: String
+  reply_id: Int
+  replier_id: Int
+  reply_content: String
+  reply_dt: String
+}
+
+type CommonCode {
+  detail_code: String!
+  code_name: String!
+  display_order: Int!
+  description: String
+  active_yn: String
+  note1: String
+}
+
+type Guest {
+  name: String
+  enc_phone_mobile: String
+  mem_id: Int
+  pass_id:Int
+  pass_dt: String
+  guest_id: Int
+}
+
+type Place {
+  note: String
+}
+
+# 국제지부 봉사자 관련 Query
+type VolunteerQuery {
+  # 교육이수내역 목록
+  getVolStudyList(memId: Int!): [VolStudy]
+  # 부서소개 목록
+  getDepartmentInfoList(memId: Int!): [Department]
+  # 봉사자목소리 목록
+  getVolVoiceList(memId: Int!): [VolVoice]
+  # 봉사신청 목록
+  getActiveVolAssignments(memId: Int!): [ActiveVolAssignment]
+    # 봉사신청 목록
+  getActiveVolAssignments2(memId: Int!, type: String!): [ActiveVolAssignment2]
+  # 신청 현황
+  getVolApplyStatusList(memId: Int!): [VolApplyStatus]
+  # 자주하는 질문
+  getFaqList: [Faq]
+  # 문의하기 및 답변 목록
+  getBoardReplyList(memId: Int!): [BoardReply]
+  getGuest(invId: Int!): [Guest]
+  getGuest2(invId: Int!): [Guest]
+  getGuest3(invId: Int!, queryName: String, queryPhoneNumber: String, queryMemId: String): [Guest]
+  getPlace(placeId: Int!): [Place]
+}
+
+# 국제지부 봉사자 관련 Mutation
+type VolunteerMutation {
+  # 봉사신청 등록
+  insertVolApply(
+    mem_id: Int!
+    assign_id: Int!
+    country: String
+    city: String
+    nation_code: String
+    enc_phone: String
+    skill_indi: String
+    skill_name: String
+    skill_etc_name: String
+    duty_detail: String
+  ): InsertResult
+
+    insertInv( 
+    title: String!
+    place_id: String!
+    inv_dt: String
+    end_dt: String
+    organization: String
+    dept_cd: String
+    note: String
+    write_id: Int
+    callback: String
+  ): InsertResult
+
+  
+  updateInv( 
+    inv_id:Int
+    title: String!
+    place_id: String!
+    inv_dt: String
+    end_dt: String
+    organization: String
+    dept_cd: String
+    note: String
+    write_id: Int
+    callback: String
+  ): InsertResult
+
+  updateGuest(
+    guest_id: Int,
+    name: String,
+    enc_phone_mobile: String,
+    mem_id: Int
+  ): InsertResult
+
+  deleteInv( 
+    inv_id:Int 
+  ): InsertResult
+
+  deleteGuest( 
+    guest_id:Int 
+  ): InsertResult
+
+  # 교육이수 등록
+  insertVolStudy(memId: Int!, matlId: Int!): InsertResult
+  # 문의하기 등록
+  insertBoard(memId: Int!, majorCat: String!, subCat: String!, question: String!): InsertResult
+  # 문의하기 답변등록
+  insertBoardReply(memId: Int!, boardId: Int!, msg: String!): InsertResult# 문의하기 답변등록
+  insertGuest(inv_id: Int!, name:String, enc_phone_mobile: String, mem_id: Int, write_id: Int): InsertResult
+}

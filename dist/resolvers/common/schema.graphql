@@ -1,0 +1,71 @@
+type Query {
+  _empty: String
+  
+  # 마이페이지
+  myPage: MyPageQuery
+  
+  # 공유정보
+  sharedInfo: SharedInfoQuery
+  
+  # 문의사항관리
+  inquiryManage: InquiryManageQuery
+  
+  # 다르마밋
+  dharmaMeet: DharmaMeetQuery
+  
+  # 봉사자
+  volunteer: VolunteerQuery
+  
+  # 공통
+  common: CommonQuery
+}
+
+type Mutation {
+  _empty: String
+  
+  # 마이페이지
+  myPage: MyPageMutation
+  
+  # 공유정보
+  sharedInfo: SharedInfoMutation
+  
+  # 문의사항관리
+  inquiryManage: InquiryManageMutation
+  
+  # 다르마밋
+  dharmaMeet: DharmaMeetMutation
+  
+  # 봉사자
+  volunteer: VolunteerMutation
+} 
+
+# 공통으로 사용되는 타입 정의
+type UserMenu {
+  menu_no: Int!
+  menu_name: String!
+  up_menu_no: Int!
+  auth_type: String!
+  view_path: String!
+  img_path: String!
+  step_no: Int!
+  display_order: Int
+  isfolder: Boolean
+}
+
+type CommonCode {
+  detail_code: String!
+  code_name: String!
+  display_order: Int!
+  description: String
+  active_yn: String
+  note1: String
+}
+
+# 공통 관련 Query
+type CommonQuery {
+  # 유저 메뉴
+  getUserMenu(memId: Int!): [UserMenu]
+  
+  # 공통코드 목록
+  getCommonCodeList(groupCode: Int!): [CommonCode]
+} 

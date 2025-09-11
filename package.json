@@ -1,0 +1,45 @@
+{
+  "dependencies": {
+    "@graphql-tools/load-files": "^7.0.1",
+    "@graphql-tools/merge": "^9.0.24",
+    "@graphql-tools/utils": "^10.1.3",
+    "apollo-server": "^3.13.0",
+    "apollo-server-express": "^3.13.0",
+    "axios": "^1.7.3",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-graphql": "^0.12.0",
+    "fs": "^0.0.1-security",
+    "google-auth-library": "^9.9.0",
+    "graphql": "^15.8.0",
+    "graphql-tools": "^9.0.1",
+    "iconv-lite": "^0.6.3",
+    "jsonwebtoken": "^9.0.2",
+    "moment": "^2.30.1",
+    "multer": "^1.4.5-lts.1",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.9.4",
+    "sequelize": "^6.37.3",
+    "sharp": "^0.31.3"
+  },
+  "devDependencies": {
+    "@2fd/graphdoc": "^2.4.0",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/sequelize": "^4.28.20",
+    "copyfiles": "^2.4.1",
+    "nodemon": "^3.1.9",
+    "rimraf": "^5.0.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "tsc && npm run copy-schemas",
+    "copy-schemas": "copyfiles -u 1 \"src/resolvers/**/schema.graphql\" dist",
+    "start": "node ./dist/index.js",
+    "dev": "nodemon",
+    "generate-docs": "cat ./dist/resolvers/*/schema.graphql ./dist/resolvers/common/schema.graphql > ./dist/combined-schema.graphql && graphdoc --force --schema-file ./dist/combined-schema.graphql --output ./docs/schema"
+  }
+}

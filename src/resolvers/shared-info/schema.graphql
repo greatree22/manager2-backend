@@ -1,0 +1,11 @@
+# 공유정보 관련 Query
+type SharedInfoQuery {
+  # 더미 쿼리 - 기능 준비 중
+  _dummy: String
+}
+
+# 공유정보 관련 Mutation
+type SharedInfoMutation {
+  # 더미 뮤테이션 - 기능 준비 중
+  _dummy: String
+} 

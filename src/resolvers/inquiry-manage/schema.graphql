@@ -1,0 +1,26 @@
+type Reply {
+  board_id: Int!
+  subject: String!
+  writer_id: Int!
+  writer_name: String
+  write_date: String
+  reply_content: String
+  category: String
+  status: String
+}
+
+type InsertResult {
+  success: Boolean!
+}
+
+# 문의사항관리 관련 Query
+type InquiryManageQuery {
+  # 답변하기 목록 조회
+  getReplyList: [Reply]
+}
+
+# 문의사항관리 관련 Mutation
+type InquiryManageMutation {
+  # 문의하기 답변등록
+  insertBoardReply(boardId: Int!, memId: Int!, msg: String!): InsertResult
+} 
